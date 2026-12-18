@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>泻火吧论坛_社区互助交流平台_兴趣分享在线论坛</title>
+<meta name="description" content="泻火吧论坛是一个以社区互助、兴趣分享和日常话题交流为核心的在线论坛，提供板块导航、话题筛选与实用经验分享。">
+<meta name="keywords" content="泻火吧论坛,社区论坛,在线论坛,兴趣分享,互助交流">
+<meta property="og:title" content="泻火吧论坛_社区互助交流平台_兴趣分享在线论坛">
+<meta property="og:description" content="泻火吧论坛，聚集真实交流、兴趣讨论与经验分享的在线社区。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#d94a3a;
+  --brand-dark:#a83225;
+  --brand-soft:#fde8e4;
+  --ink:#232a35;
+  --ink-soft:#4d5a6b;
+  --line:#e4e9f0;
+  --bg:#f5f7fb;
+  --panel:#ffffff;
+  --accent:#2f6f8f;
+  --shadow:0 10px 30px rgba(35,42,53,.08);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+.container{width:min(1180px,92vw);margin:0 auto}
+.skip-link{
+  position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;border-radius:0 0 10px 0;z-index:999;
+}
+.skip-link:focus{left:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+.logo{
+  display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.18rem;letter-spacing:.5px;color:var(--brand-dark);
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-dark));
+  display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(217,74,58,.35);
+}
+.nav-toggle{
+  display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:.45rem .7rem;cursor:pointer;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--ink);margin:4px 0;transition:.25s}
+.nav-toggle.active span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle.active span:nth-child(2){opacity:0}
+.nav-toggle.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.nav-list{display:flex;align-items:center;gap:.35rem;list-style:none;margin:0;padding:0}
+.nav-list a{
+  display:block;padding:.5rem .8rem;border-radius:10px;color:var(--ink-soft);font-size:.95rem;font-weight:600;transition:.2s;
+}
+.nav-list a:hover,.nav-list a:focus-visible{color:var(--brand-dark);background:var(--brand-soft)}
+.nav-list a.active{color:var(--brand-dark);background:var(--brand-soft)}
+.header-cta{
+  background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff;border:none;border-radius:10px;
+  padding:.55rem 1rem;font-weight:700;cursor:pointer;transition:.2s;
+}
+.header-cta:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(217,74,58,.32)}
+.hero{
+  position:relative;overflow:hidden;
+  background:radial-gradient(1100px 480px at 78% -10%,#ffe3dd 0%,transparent 60%),linear-gradient(160deg,#fff 0%,#f4f8fc 70%);
+  padding:4.2rem 0 3.6rem;
+  border-bottom:1px solid var(--line);
+}
+.hero::before{
+  content:"";position:absolute;right:-140px;top:-120px;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(217,74,58,.16),transparent 65%);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:.45rem;background:var(--brand-soft);color:var(--brand-dark);
+  padding:.3rem .85rem;border-radius:999px;font-size:.85rem;font-weight:700;
+}
+.hero h1{font-size:clamp(1.9rem,4vw,3rem);line-height:1.28;margin:.9rem 0 1rem;letter-spacing:.5px}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p{color:var(--ink-soft);font-size:1.02rem;margin:0 0 1.5rem;max-width:44em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.6rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border-radius:12px;padding:.75rem 1.35rem;
+  font-weight:700;font-size:.96rem;cursor:pointer;border:1px solid transparent;transition:.22s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff;box-shadow:0 10px 22px rgba(217,74,58,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 26px rgba(217,74,58,.36)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand-dark);transform:translateY(-2px)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;padding-top:1.2rem;border-top:1px dashed var(--line)}
+.hero-stats div{min-width:96px}
+.hero-stats strong{display:block;font-size:1.5rem;color:var(--brand-dark);line-height:1.2}
+.hero-stats span{font-size:.85rem;color:var(--ink-soft)}
+.hero-visual{
+  position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff;
+}
+.hero-visual img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hero-card{
+  position:absolute;left:14px;bottom:14px;right:14px;background:rgba(255,255,255,.94);border-radius:14px;padding:.85rem 1rem;
+  box-shadow:0 8px 20px rgba(35,42,53,.14);
+}
+.hero-card strong{display:block;font-size:.94rem}
+.hero-card span{font-size:.8rem;color:var(--ink-soft)}
+section{padding:3.4rem 0}
+.section-head{max-width:720px;margin-bottom:1.9rem}
+.eyebrow{color:var(--brand);font-weight:800;font-size:.82rem;letter-spacing:2px;text-transform:uppercase}
+.section-head h2{font-size:clamp(1.5rem,2.6vw,2.05rem);margin:.45rem 0 .7rem;line-height:1.35}
+.section-head p{color:var(--ink-soft);margin:0}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.35rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#f0c9c2}
+.icon-badge{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-dark);
+  font-weight:800;margin-bottom:.9rem;
+}
+.card h3{margin:0 0 .55rem;font-size:1.08rem}
+.card p{margin:0;color:var(--ink-soft);font-size:.94rem}
+.topics{background:linear-gradient(180deg,#fff 0%,#f7f9fd 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toolbar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.search-box{display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.45rem .7rem;flex:1 1 260px;max-width:360px}
+.search-box input{border:none;outline:none;flex:1;background:transparent;color:var(--ink)}
+.search-box button{border:none;background:var(--brand);color:#fff;border-radius:8px;padding:.35rem .8rem;cursor:pointer;font-weight:700}
+.search-box button:hover{background:var(--brand-dark)}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem .95rem;cursor:pointer;font-size:.88rem;
+  color:var(--ink-soft);font-weight:600;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.topic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem}
+.topic-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s;
+}
+.topic-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.topic-card img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.topic-body{padding:1.15rem 1.25rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.topic-meta{display:flex;align-items:center;gap:.6rem;font-size:.78rem;color:var(--ink-soft);margin-bottom:.5rem}
+.badge{background:var(--brand-soft);color:var(--brand-dark);border-radius:6px;padding:.12rem .55rem;font-weight:700}
+.topic-body h3{margin:0 0 .5rem;font-size:1.06rem;line-height:1.45}
+.topic-body p{margin:0 0 1rem;color:var(--ink-soft);font-size:.92rem;flex:1}
+.topic-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.act-btn{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:.35rem .7rem;font-size:.84rem;color:var(--ink-soft);
+  cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;transition:.2s;font-weight:600;
+}
+.act-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.act-btn.liked{background:var(--brand-soft);border-color:#f0bfb7;color:var(--brand-dark)}
+.act-btn.saved{background:#e8f2f8;border-color:#b9d7e6;color:var(--accent)}
+.empty-tip{
+  grid-column:1/-1;text-align:center;padding:2.4rem;border:1px dashed var(--line);border-radius:var(--radius);color:var(--ink-soft);background:#fff;
+}
+.news{background:#fff}
+.news-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem}
+.news-list{display:flex;flex-direction:column;gap:1rem}
+.news-item{
+  display:flex;gap:1rem;padding:1rem;border:1px solid var(--line);border-radius:14px;background:#fff;transition:.25s;
+}
+.news-item:hover{border-color:#f0c9c2;box-shadow:var(--shadow);transform:translateY(-3px)}
+.news-item img{width:150px;height:100px;object-fit:cover;border-radius:10px;flex:0 0 auto}
+.news-item h3{margin:0 0 .35rem;font-size:1rem}
+.news-item p{margin:0 0 .5rem;color:var(--ink-soft);font-size:.9rem}
+.news-item .date{font-size:.78rem;color:#8592a3}
+.side-panel{background:linear-gradient(160deg,#fff,#f7f9fd);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem}
+.side-panel h3{margin:0 0 .9rem;font-size:1.05rem}
+.rank-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.7rem}
+.rank-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.92rem}
+.rank-num{
+  width:22px;height:22px;border-radius:7px;background:var(--brand);color:#fff;font-size:.75rem;font-weight:800;
+  display:grid;place-items:center;flex:0 0 auto;margin-top:.18rem;
+}
+.rank-list li:nth-child(n+4) .rank-num{background:#9aa7b6}
+.rank-list a:hover{color:var(--brand-dark)}
+.story{background:linear-gradient(180deg,#f7f9fd,#fff)}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.story-img{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.story p{color:var(--ink-soft)}
+.story ul{margin:1rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.story li{display:flex;gap:.6rem;align-items:flex-start;font-size:.95rem}
+.check{color:var(--brand);font-weight:800}
+.faq{background:#fff;border-top:1px solid var(--line)}
+.faq-list{display:flex;flex-direction:column;gap:.8rem;max-width:880px}
+.faq-item{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.faq-q{
+  width:100%;text-align:left;border:none;background:#fff;padding:1rem 1.15rem;font-weight:700;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;color:var(--ink);transition:.2s;
+}
+.faq-q:hover{background:#fbfcfe;color:var(--brand-dark)}
+.faq-q .plus{font-size:1.15rem;color:var(--brand);transition:transform .25s}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.15rem;color:var(--ink-soft);font-size:.93rem}
+.faq-item.open .faq-a{max-height:260px;padding-bottom:1.1rem}
+.cta-band{
+  background:linear-gradient(135deg,#2b3a4d,#1f2a38);color:#fff;border-radius:22px;padding:2.6rem;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;
+}
+.cta-band h2{margin:0 0 .5rem;font-size:clamp(1.3rem,2.4vw,1.8rem)}
+.cta-band p{margin:0;color:#c7d2df;max-width:46em}
+.site-footer{background:#1b2430;color:#c5cfdb;padding:3rem 0 1.6rem;margin-top:2rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:1.8rem}
+.site-footer h4{color:#fff;margin:0 0 .8rem;font-size:.98rem}
+.site-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem;font-size:.9rem}
+.site-footer a:hover{color:#fff}
+.footer-brand p{font-size:.9rem;color:#9fabb8;max-width:32em}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1rem;font-size:.82rem;color:#8b98a6;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between}
+.to-top{
+  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 10px 22px rgba(217,74,58,.4);
+  opacity:0;pointer-events:none;transition:.25s;z-index:90;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-dark);transform:translateY(-3px)}
+.toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);background:#232a35;color:#fff;
+  padding:.7rem 1.2rem;border-radius:12px;font-size:.9rem;opacity:0;pointer-events:none;transition:.28s;z-index:200;
+  box-shadow:0 12px 26px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(27,36,48,.55);display:grid;place-items:center;padding:1.2rem;
+  opacity:0;pointer-events:none;transition:.25s;z-index:150;
+}
+.modal-mask.show{opacity:1;pointer-events:auto}
+.modal{
+  background:#fff;border-radius:18px;padding:1.7rem;width:min(460px,100%);box-shadow:0 24px 60px rgba(0,0,0,.28);
+  transform:translateY(14px);transition:.25s;
+}
+.modal-mask.show .modal{transform:translateY(0)}
+.modal h3{margin:0 0 .5rem;font-size:1.15rem}
+.modal p{margin:0 0 1rem;color:var(--ink-soft);font-size:.93rem}
+.modal input,.modal textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;margin-bottom:.8rem;color:var(--ink);
+}
+.modal-actions{display:flex;gap:.7rem;justify-content:flex-end}
+@media (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .news-layout{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav-list{
+    position:absolute;top:68px;right:0;left:0;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.6rem .8rem 1rem;gap:.15rem;
+    display:none;box-shadow:0 16px 30px rgba(35,42,53,.1);
+  }
+  .nav-list.open{display:flex}
+  .nav-list a{padding:.7rem .8rem}
+  .header-cta{display:none}
+  .grid-3,.grid-4{grid-template-columns:1fr}
+  .topic-grid{grid-template-columns:1fr}
+  .story-grid{grid-template-columns:1fr}
+  .news-item{flex-direction:column}
+  .news-item img{width:100%;height:auto;aspect-ratio:16/8}
+  section{padding:2.6rem 0}
+  .cta-band{padding:1.8rem}
+  .footer-grid{grid-template-columns:1fr}
+  .hero{padding:2.8rem 0 2.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="泻火吧论坛首页">
+      <span class="logo-mark">泻</span>
+      泻火吧论坛
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navList">
+      <span></span><span></span><span></span>
+    </button>
+    <nav aria-label="主导航">
+      <ul class="nav-list" id="navList">
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#about">社区定位</a></li>
+        <li><a href="#topics">热门话题</a></li>
+        <li><a href="#news">社区资讯</a></li>
+        <li><a href="#guide">发言指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <button class="header-cta" id="openPost">投稿入口</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-tag">2026 深圳 · 互助型兴趣社区</span>
+        <h1>泻火吧论坛：让每一次交流都<em>有回应</em>的在线社区</h1>
+        <p>泻火吧论坛是一个以社区互助、兴趣分享和日常话题交流为核心的在线论坛。这里聚集了喜欢认真讨论、愿意给出真实经验的用户，从生活困扰到兴趣钻研，都能找到对应的话题板块与同频的人。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#topics">浏览热门话题</a>
+          <a class="btn btn-ghost" href="#guide">查看发言指南</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>18.6万</strong><span>注册讨论用户</span></div>
+          <div><strong>42个</strong><span>主题板块</span></div>
+          <div><strong>126万</strong><span>累计帖子</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="泻火吧论坛用户在社区活动中围坐交流与分享经验" loading="eager">
+        <div class="hero-card">
+          <strong>今日热议 · 泻火吧论坛</strong>
+          <span>把真实的经验交给更愿意倾听的人</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">社区定位</span>
+        <h2>泻火吧论坛如何组织一场有效讨论</h2>
+        <p>社区的价值不在于音量，而在于能否把问题讲清楚、把经验留下来。泻火吧论坛用清晰的板块结构、话题标签和回复规范，帮助用户快速找到同频讨论。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-badge">01</div>
+          <h3>话题优先的板块结构</h3>
+          <p>按兴趣与场景划分主题板块，每个板块都有独立的置顶说明与标签体系。用户进入板块即可看到近期活跃讨论，减少无效浏览，把时间留给真正需要的内容。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge">02</div>
+          <h3>可追溯的经验沉淀</h3>
+          <p>泻火吧论坛鼓励长文与过程记录，优秀帖子会被整理进社区精华库。后来者可以顺着时间线看到问题如何被提出、被讨论、被解决，形成可复用的社区知识。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge">03</div>
+          <h3>克制而友好的互动</h3>
+          <p>回复区强调先理解再表达，禁止人身攻击与情绪宣泄式引战。社区规则、举报入口与版主巡查共同保证讨论质量，让新注册用户也能安心发出第一帖。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="topics" id="topics">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">热门话题</span>
+        <h2>泻火吧论坛近期被频繁讨论的内容</h2>
+        <p>以下话题均来自社区真实讨论方向，支持按标签筛选与关键词搜索，帮助你快速定位感兴趣的内容。</p>
+      </div>
+      <div class="toolbar">
+        <div class="search-box">
+          <input type="search" id="topicSearch" placeholder="搜索话题、板块或关键词" aria-label="搜索社区话题">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+        <div class="filters" id="filterBar" role="group" aria-label="话题标签筛选">
+          <button class="chip active" data-filter="all">全部</button>
+          <button class="chip" data-filter="生活">生活互助</button>
+          <button class="chip" data-filter="兴趣">兴趣分享</button>
+          <button class="chip" data-filter="职场">职场交流</button>
+          <button class="chip" data-filter="健康">健康习惯</button>
+        </div>
+      </div>
+      <div class="topic-grid" id="topicGrid">
+        <article class="topic-card" data-tag="生活" data-text="租房 通勤 城市生活 深圳 社区互助 新手建议">
+          <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80" alt="泻火吧论坛生活互助板块用户分享城市租房与通勤经验" loading="lazy">
+          <div class="topic-body">
+            <div class="topic-meta"><span class="badge">生活互助</span><span>更新于 2026-12-02</span></div>
+            <h3>第一次独自在城市租房，应该重点确认哪些细节？</h3>
+            <p>帖子从看房清单、合同条款、水电物业到邻里沟通逐项拆解，评论区补充了大量深圳各片区的通勤实测，适合刚上手的新人参考。</p>
+            <div class="topic-actions">
+              <button class="act-btn like-btn" data-count="128">👍 点赞 <span>128</span></button>
+              <button class="act-btn save-btn">☆ 收藏</button>
+              <button class="act-btn share-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic-card" data-tag="兴趣" data-text="摄影 扫街 器材 后期 兴趣分享 入门 相机">
+          <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=800&q=80" alt="泻火吧论坛兴趣分享板块的街拍摄影讨论与器材经验交流" loading="lazy">
+          <div class="topic-body">
+            <div class="topic-meta"><span class="badge">兴趣分享</span><span>更新于 2026-12-01</span></div>
+            <h3>预算三千以内的扫街器材组合，怎么搭配更耐用？</h3>
+            <p>围绕定焦大光圈与轻便变焦两条路线展开，作者附上了三年使用记录与维护心得，讨论延伸到二手交易验机要点和城市扫街的礼貌边界。</p>
+            <div class="topic-actions">
+              <button class="act-btn like-btn" data-count="96">👍 点赞 <span>96</span></button>
+              <button class="act-btn save-btn">☆ 收藏</button>
+              <button class="act-btn share-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic-card" data-tag="职场" data-text="职场 沟通 面试 简历 团队协作 转行 复盘">
+          <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=80" alt="泻火吧论坛职场交流板块成员讨论面试复盘与团队沟通方法" loading="lazy">
+          <div class="topic-body">
+            <div class="topic-meta"><span class="badge">职场交流</span><span>更新于 2026-11-29</span></div>
+            <h3>转行前的三个月，如何把项目经历讲成一个好答案？</h3>
+            <p>作者把转行复盘拆成动机、能力迁移、作品呈现和面试问答四步，社区成员补充了跨部门协作中的表达技巧，并整理了常见追问清单。</p>
+            <div class="topic-actions">
+              <button class="act-btn like-btn" data-count="154">👍 点赞 <span>154</span></button>
+              <button class="act-btn save-btn">☆ 收藏</button>
+              <button class="act-btn share-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic-card" data-tag="健康" data-text="健康 睡眠 运动 习惯 坚持 记录 作息">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80" alt="泻火吧论坛健康习惯板块用户分享规律作息与运动打卡记录" loading="lazy">
+          <div class="topic-body">
+            <div class="topic-meta"><span class="badge">健康习惯</span><span>更新于 2026-11-28</span></div>
+            <h3>下班后只想躺着，怎样把运动变成不费力的习惯？</h3>
+            <p>帖子给出了从十分钟拉伸开始的最小行动方案，配合睡眠时间记录与周末补觉策略，评论区有不少坚持百天以上的打卡分享和器材替代建议。</p>
+            <div class="topic-actions">
+              <button class="act-btn like-btn" data-count="87">👍 点赞 <span>87</span></button>
+              <button class="act-btn save-btn">☆ 收藏</button>
+              <button class="act-btn share-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="news" id="news">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">社区资讯</span>
+        <h2>泻火吧论坛的月度动态与推荐阅读</h2>
+        <p>社区公告、活动记录、板块调整与内容推荐都在这里汇总，帮助老用户了解变化，也让新用户快速熟悉社区节奏。</p>
+      </div>
+      <div class="news-layout">
+        <div class="news-list">
+          <article class="news-item">
+            <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80" alt="泻火吧论坛线下读书与话题交流活动现场" loading="lazy">
+            <div>
+              <h3>十二月社区主题：把经验写完整</h3>
+              <p>本月社区发起长文写作倡议，鼓励用户把过程、判断依据与踩坑细节一并写清。活动期间开通补充编辑权限，允许发帖后持续更新内容。</p>
+              <span class="date">2026-12-01 · 社区公告</span>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=600&q=80" alt="泻火吧论坛版主与用户代表讨论板块标签规则的线上会议" loading="lazy">
+            <div>
+              <h3>标签体系升级：更细的筛选与更少的重复提问</h3>
+              <p>社区新增地域与阶段两类标签，新人提问可自动关联新手引导。过去容易重复出现的基础问题，将被聚合到置顶推荐入口。</p>
+              <span class="date">2026-11-26 · 产品更新</span>
+            </div>
+          </article>
+          <article class="news-item">
+            <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" alt="泻火吧论坛用户围桌分享经验与创作过程的交流场景" loading="lazy">
+            <div>
+              <h3>优质作者计划：让认真回复的人被看见</h3>
+              <p>本月起，连续贡献高质量回复的用户将获得作者标识与内容推荐位。评审依据包括回复的针对性、信息完整度与对其他用户的帮助程度。</p>
+              <span class="date">2026-11-20 · 内容运营</span>
+            </div>
+          </article>
+        </div>
+        <aside class="side-panel" aria-label="社区热门排行">
+          <h3>本周热帖排行</h3>
+          <ol class="rank-list">
+            <li><span class="rank-num">1</span><a href="#topics">租房通勤成本对比：三块街区的真实账单</a></li>
+            <li><span class="rank-num">2</span><a href="#topics">转行复盘写作模板，照着填也能有重点</a></li>
+            <li><span class="rank-num">3</span><a href="#topics">扫街拍摄如何避免打扰路人，社区经验汇总</a></li>
+            <li><span class="rank-num">4</span><a href="#topics">从熬夜到早起的九十天，三次失败后的调整</a></li>
+            <li><span class="rank-num">5</span><a href="#topics">新手发帖总被忽略？标题与结构自查清单</a></li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="guide">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">发言指南</span>
+        <h2>在泻火吧论坛发一篇被认真回复的帖子</h2>
+        <p>清晰的表达能显著降低讨论成本。以下建议来自社区长期沉淀的写作经验，适用于绝大多数讨论场景。</p>
+      </div>
+      <div class="story-grid">
+        <div class="story-img">
+          <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80" alt="泻火吧论坛用户整理帖子结构与要点的手写笔记" loading="lazy">
+        </div>
+        <div class="story">
+          <p>很多用户第一次来到泻火吧论坛时，最关心的问题是：我该怎么发帖才有可能得到有效回复？答案并不复杂——把背景、问题、已尝试的方法和期望得到的结果分开写清楚。背景决定别人能否理解你的处境，问题决定讨论的边界，已尝试的方法能避免重复建议，期望结果则帮助回复者判断该给出短期方案还是长期思路。</p>
+          <p>其次是标题。一个合格的标题应当包含对象与场景，例如"预算三千的扫街器材怎么搭配更耐用"，而不是笼统的"求推荐"。社区检索会优先匹配标题与标签，写清对象和场景的内容更容易被后来者找到，也更容易进入精华推荐。</p>
+          <ul>
+            <li><span class="check">✓</span><span>开头一句话概括核心问题，控制在二十字以内。</span></li>
+            <li><span class="check">✓</span><span>关键信息用列表呈现，避免大段无分段文字。</span></li>
+            <li><span class="check">✓</span><span>涉及金额、时间、地点时尽量给区间与依据。</span></li>
+            <li><span class="check">✓</span><span>收到回复后及时补充反馈，让讨论形成闭环。</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="voices">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">用户之声</span>
+        <h2>他们在泻火吧论坛留下了什么</h2>
+        <p>社区里的评价往往具体到某一篇帖子、某一次回复。这些反馈也反过来构成了社区改进方向的依据。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-badge">“</div>
+          <h3>第一次发帖就收到有效建议</h3>
+          <p>我在生活互助板块问了一个很具体的问题，半天之内就有七条回复，其中两条直接指出了我忽略的合同细节。后来我把结果补回帖子里，也算给后来人留了一份参考。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge">“</div>
+          <h3>讨论氛围比想象中克制</h3>
+          <p>原本担心兴趣类板块容易变成器材攀比，实际交流里更多是使用方法、预算分配和维护经验。置顶的板块说明把讨论范围写得很清楚，减少了无效争执。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge">“</div>
+          <h3>编辑功能让长文更好维护</h3>
+          <p>一次关于转行的长帖我更新了三次，每次补充面试后的复盘。社区允许持续编辑并保留更新记录，这让帖子更像一份可以生长的文档，而不是一次性的发言。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于泻火吧论坛的常见疑问</h2>
+        <p>以下是新用户最常提及的问题，点击标题即可展开查看说明。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button">注册泻火吧论坛需要付费吗？<span class="plus">+</span></button>
+          <div class="faq-a"><p>基础的注册、浏览、发帖与回复均免费开放。社区仅在部分主题活动与内容整理上提供自愿支持的选项，不付费不影响日常使用。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">怎样快速找到与自己相关的讨论？<span class="plus">+</span></button>
+          <div class="faq-a"><p>建议先通过顶部导航进入对应板块，再使用标签筛选收窄范围。搜索框支持话题、板块名与关键词的组合查询，搜索后可按更新时间浏览结果。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">帖子被折叠或限制展示是什么原因？<span class="plus">+</span></button>
+          <div class="faq-a"><p>常见原因包括标题与内容不符、缺少基本背景、重复发布相同内容以及包含明显广告信息。修改后可在原帖中说明，版主会重新审核。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">如何成为社区的优质作者？<span class="plus">+</span></button>
+          <div class="faq-a"><p>社区会综合回复的针对性、信息完整度与持续贡献情况评估。保持稳定的高质量回复，并在长文中补充可验证的过程细节，是获得作者标识的主要途径。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2>加入泻火吧论坛，把问题交给同频的人</h2>
+          <p>无论你是想解决一个具体困扰，还是想找人聊聊最近的兴趣，社区都为你准备了清晰的入口与足够的回应空间。</p>
+        </div>
+        <div class="hero-actions" style="margin:0">
+          <button class="btn btn-primary" id="openPost2">投稿入口</button>
+          <a class="btn btn-ghost" href="#topics">先看看讨论</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <h4>泻火吧论坛</h4>
+      <p>泻火吧论坛是一个以社区互助、兴趣分享和日常话题交流为核心的在线论坛，致力于让认真表达的人得到认真回应，让零散经验沉淀为可复用的社区内容。</p>
+    </div>
+    <div>
+      <h4>社区板块</h4>
+      <ul>
+        <li><a href="#topics">生活互助</a></li>
+        <li><a href="#topics">兴趣分享</a></li>
+        <li><a href="#topics">职场交流</a></li>
+        <li><a href="#topics">健康习惯</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>快速入口</h4>
+      <ul>
+        <li><a href="#about">社区定位</a></li>
+        <li><a href="#news">社区资讯</a></li>
+        <li><a href="#guide">发言指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>参与社区</h4>
+      <ul>
+        <li><a href="#top" id="footerPost">发布内容</a></li>
+        <li><a href="#topics">浏览热门话题</a></li>
+        <li><a href="#faq">了解社区规则</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 泻火吧论坛 · 社区互助与兴趣交流平台</span>
+    <span>内容由社区用户共同创建，请理性参考并独立判断</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="postModal" role="dialog" aria-modal="true" aria-labelledby="postTitle">
+  <div class="modal">
+    <h3 id="postTitle">投稿入口</h3>
+    <p>填写标题与内容要点，提交后会进入社区编辑队列，审核通过即展示在对应板块。</p>
+    <input type="text" id="postName" placeholder="帖子标题" aria-label="帖子标题">
+    <textarea id="postContent" rows="4" placeholder="简要描述你想讨论的问题或分享的经验" aria-label="帖子内容"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="closePost" type="button">取消</button>
+      <button class="btn btn-primary" id="submitPost" type="button">提交投稿</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var navToggle=document.getElementById('navToggle');
+  var navList=document.getElementById('navList');
+  navToggle.addEventListener('click',function(){
+    var open=navList.classList.toggle('open');
+    navToggle.classList.toggle('active',open);
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  navList.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      navList.classList.remove('open');
+      navToggle.classList.remove('active');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2000);
+  }
+
+  var searchInput=document.getElementById('topicSearch');
+  var searchBtn=document.getElementById('searchBtn');
+  var filterBar=document.getElementById('filterBar');
+  var grid=document.getElementById('topicGrid');
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('.topic-card'));
+  var currentFilter='all';
+
+  function applyFilter(){
+    var kw=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var tag=card.getAttribute('data-tag');
+      var text=(card.getAttribute('data-text')||'')+' '+card.textContent;
+      var matchTag=(currentFilter==='all'||tag===currentFilter);
+      var matchKw=(kw===''||text.toLowerCase().indexOf(kw)>-1);
+      var ok=matchTag&&matchKw;
+      card.style.display=ok?'':'none';
+      if(ok)visible++;
+    });
+    var tip=grid.querySelector('.empty-tip');
+    if(visible===0){
+      if(!tip){
+        tip=document.createElement('div');
+        tip.className='empty-tip';
+        tip.textContent='没有找到匹配的话题，试试更换关键词或切换标签。';
+        grid.appendChild(tip);
+      }
+    }else if(tip){tip.remove();}
+  }
+  searchBtn.addEventListener('click',function(){
+    applyFilter();
+    showToast('已按关键词筛选话题');
+  });
+  searchInput.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){e.preventDefault();applyFilter();}
+  });
+  var searchTimer;
+  searchInput.addEventListener('input',function(){
+    clearTimeout(searchTimer);
+    searchTimer=setTimeout(applyFilter,220);
+  });
+  filterBar.addEventListener('click',function(e){
+    var btn=e.target.closest('.chip');
+    if(!btn)return;
+    Array.prototype.forEach.call(filterBar.querySelectorAll('.chip'),function(c){c.classList.remove('active');});
+    btn.classList.add('active');
+    currentFilter=btn.getAttribute('data-filter');
+    applyFilter();
+  });
+
+  grid.addEventListener('click',function(e){
+    var likeBtn=e.target.closest('.like-btn');
+    if(likeBtn){
+      var span=likeBtn.querySelector('span');
+      var base=parseInt(likeBtn.getAttribute('data-count'),10)||0;
+      var liked=likeBtn.classList.toggle('liked');
+      span.textContent=liked?base+1:base;
+      if(liked){showToast('感谢你的点赞');}
+      return;
+    }
+    var saveBtn=e.target.closest('.save-btn');
+    if(saveBtn){
+      var saved=saveBtn.classList.toggle('saved');
+      saveBtn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      showToast(saved?'已加入你的收藏':'已取消收藏');
+      return;
+    }
+    var shareBtn=e.target.closest('.share-btn');
+    if(shareBtn){
+      var url=location.href.split('#')[0];
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){showToast('话题链接已复制');},function(){showToast('复制失败，请手动复制地址栏链接');});
+      }else{
+        showToast('复制失败，请手动复制地址栏链接');
+      }
+    }
+  });
+
+  var faqList=document.getElementById('faqList');
+  faqList.addEventListener('click',function(e){
+    var q=e.target.closest('.faq-q');
+    if(!q)return;
+    var item=q.parentElement;
+    var isOpen=item.classList.contains('open');
+    Array.prototype.forEach.call(faqList.querySelectorAll('.faq-item'),function(i){i.classList.remove('open');});
+    if(!isOpen){item.classList.add('open');}
+  });
+
+  var modal=document.getElementById('postModal');
+  function openModal(){
+    modal.classList.add('show');
+    document.getElementById('postName').focus();
+  }
+  function closeModal(){modal.classList.remove('show');}
+  ['openPost','openPost2','footerPost'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.addEventListener('click',function(e){e.preventDefault();openModal();});
+  });
+  document.getElementById('closePost').addEventListener('click',closeModal);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+  document.getElementById('submitPost').addEventListener('click',function(){
+    var name=document.getElementById('postName').value.trim();
+    if(!name){showToast('请先填写帖子标题');return;}
+    document.getElementById('postName').value='';
+    document.getElementById('postContent').value='';
+    closeModal();
+    showToast('投稿已提交，等待社区审核');
+  });
+
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll('.nav-list a'));
+  var sections=navLinks.map(function(a){
+    var id=a.getAttribute('href').slice(1);
+    return document.getElementById(id);
+  });
+  window.addEventListener('scroll',function(){
+    var pos=window.scrollY+140;
+    var idx=0;
+    sections.forEach(function(sec,i){
+      if(sec&&sec.offsetTop<=pos){idx=i;}
+    });
+    navLinks.forEach(function(a,i){a.classList.toggle('active',i===idx);});
+  },{passive:true});
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"泻火吧论坛",
+  "alternateName":"泻火吧论坛社区",
+  "url":"https://www.xiehuoba-forum.example/",
+  "description":"泻火吧论坛是一个以社区互助、兴趣分享和日常话题交流为核心的在线论坛。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.xiehuoba-forum.example/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"泻火吧论坛",
+    "foundingDate":"2021-05-18",
+    "address":{
+      "@type":"PostalAddress",
+      "addressLocality":"深圳",
+      "addressRegion":"广东",
+      "addressCountry":"CN"
+    }
+  }
+}
+</script>
+</body>
+  </html>
